@@ -154,7 +154,7 @@ EOF
 
 # To check for DB forward compatibility with loading options (old version
 # reading data from new), as well as backward compatibility
-declare -a db_forward_with_options_refs=("10.4.fb" "10.5.fb" "10.6.fb" "10.7.fb" "10.8.fb" "10.9.fb" "10.10.fb" "10.11.fb" "11.0.fb" "11.1.fb" "11.2.fb" "11.3.fb")
+declare -a db_forward_with_options_refs=("10.4.fb" "10.5.fb" "10.6.fb" "10.7.fb" "10.8.fb" "10.9.fb" "10.10.fb" "10.11.fb" "11.0.fb" "11.1.fb" "11.2.fb" "11.3.fb" "cs_old_11_1")
 # To check for DB forward compatibility without loading options (in addition
 # to the "with loading options" set), as well as backward compatibility
 declare -a db_forward_no_options_refs=() # N/A at the moment
@@ -187,7 +187,7 @@ validate_release_refs()
   shift
   for checkout_ref in "$@"
   do
-    if [[ ! "$checkout_ref" =~ ^[0-9]+\.[0-9]+\.fb$ ]]; then
+    if [[ ! "$checkout_ref" =~ ^[0-9]+\.[0-9]+\.fb$ ]] && [[ ! "$checkout_ref" =~ ^cs_old_ ]]; then
       echo "Invalid ref in ${list_name}: '${checkout_ref}'" >&2
       exit 1
     fi
